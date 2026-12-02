@@ -1,5 +1,6 @@
 
 use std::sync::Arc;
+use crate::config::{Config, Implementation};
 
 use axum::{
     http::header,
@@ -10,12 +11,14 @@ use axum::{
 
 use crate::modules::world::{
     api as world_api,
+    application::WorldService,
     mock::MockWorldService,
     application::WorldServiceImpl,
 };
 
 use crate::modules::greeting::{
     api as greeting_api,
+    application::GreetingService,
     mock::MockGreetingService,
     application::GreetingServiceImpl,
 };
@@ -42,12 +45,26 @@ async fn scripts() -> impl IntoResponse {
 }
 
 // Assemble the application.
-pub fn create_app() -> Router {
+pub fn create_app(config: Config) -> Router {
     // Initialize the World module using its mock implementation.
     //let world_service = Arc::new(WorldServiceImpl);
-    let world_service = Arc::new(MockWorldService::new());
+    //let world_service = Arc::new(MockWorldService::new());
     //let greeting_service = Arc::new(GreetingServiceImpl);
-    let greeting_service = Arc::new(MockGreetingService::new());
+    //let greeting_service = Arc::new(MockGreetingService::new());
+
+    // Select World implementation.
+    let world_service: Arc<dyn WorldService> =
+        match config.modules.world.implementation {
+            Implementation::Mock => Arc::new(MockWorldService::new()),
+            Implementation::Real => Arc::new(WorldServiceImpl),
+        };
+
+    // Select Greeting implementation.
+    let greeting_service: Arc<dyn GreetingService> =
+        match config.modules.greeting.implementation {
+            Implementation::Mock => Arc::new(MockGreetingService::new()),
+            Implementation::Real => Arc::new(GreetingServiceImpl),
+        };
 
     // Register the frontend and the World module API.
     Router::new()

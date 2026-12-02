@@ -2,10 +2,13 @@
 mod application;
 mod modules;
 mod infrastructure;
+mod config;
 
 #[tokio::main]
 async fn main() {
-    let app = application::create_app();
+    let config = config::Config::load().expect("Failed to load configuration");
+
+    let app = application::create_app(config);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await
