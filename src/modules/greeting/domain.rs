@@ -17,3 +17,9 @@ impl GreetingError {
         }
     }
 }
+
+impl From<String> for GreetingError {
+    fn from(message: String) -> Self {
+        Self::new(message)
+    }
+}

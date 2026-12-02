@@ -17,3 +17,9 @@ impl WorldError {
         }
     }
 }
+
+impl From<String> for WorldError {
+    fn from(message: String) -> Self {
+        Self::new(message)
+    }
+}

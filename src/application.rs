@@ -11,11 +11,13 @@ use axum::{
 use crate::modules::world::{
     api as world_api,
     mock::MockWorldService,
+    application::WorldServiceImpl,
 };
 
 use crate::modules::greeting::{
     api as greeting_api,
     mock::MockGreetingService,
+    application::GreetingServiceImpl,
 };
 
 // Serve the frontend HTML.
@@ -42,7 +44,9 @@ async fn scripts() -> impl IntoResponse {
 // Assemble the application.
 pub fn create_app() -> Router {
     // Initialize the World module using its mock implementation.
+    //let world_service = Arc::new(WorldServiceImpl);
     let world_service = Arc::new(MockWorldService::new());
+    //let greeting_service = Arc::new(GreetingServiceImpl);
     let greeting_service = Arc::new(MockGreetingService::new());
 
     // Register the frontend and the World module API.

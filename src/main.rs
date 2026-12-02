@@ -1,6 +1,7 @@
 
 mod application;
 mod modules;
+mod infrastructure;
 
 #[tokio::main]
 async fn main() {

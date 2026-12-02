@@ -1,11 +1,12 @@
 
 use std::sync::Arc;
+use crate::infrastructure::panic_helper::handle_panic;
 
 use axum::{
     extract::State,
     http::StatusCode,
     response::{IntoResponse, Response},
-    routing::{get, post},
+    routing::{get}, // , post not needed unless first in a route().
     Json, Router,
 };
 
@@ -24,11 +25,10 @@ pub fn router(world_service: Arc<dyn WorldService>) -> Router {
 }
 
 /// GET /api/worlds
-async fn get_all_worlds(
-    State(service): State<Arc<dyn WorldService>>,
-) -> Result<Json<Vec<World>>, WorldError> {
+async fn get_all_worlds(State(service): State<Arc<dyn WorldService>>,) 
+-> Result<Json<Vec<World>>, WorldError> {
     println!("get_all_worlds");
-    let worlds = service.get_all_worlds().await?;
+    let worlds = handle_panic(service.get_all_worlds()).await?;
 
     Ok(Json(worlds))
 }
@@ -39,7 +39,8 @@ async fn create_world(
     Json(request): Json<CreateWorldRequest>,
 ) -> Result<(StatusCode, Json<World>), WorldError> {
     println!("create_world");
-    let world = service.create_world(request.text).await?;
+    //let world = service.create_world(request.text).await?;
+    let world = handle_panic(service.create_world(request.text)).await?;
 
     Ok((StatusCode::CREATED, Json(world)))
 }

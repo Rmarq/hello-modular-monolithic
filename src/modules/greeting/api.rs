@@ -1,5 +1,6 @@
 
 use std::sync::Arc;
+use crate::infrastructure::panic_helper::handle_panic;
 
 use axum::{
     extract::State,
@@ -28,7 +29,8 @@ async fn get_all_greetings(
     State(service): State<Arc<dyn GreetingService>>,
 ) -> Result<Json<Vec<Greeting>>, GreetingError> {
     println!("get_all_greetings");
-    let greetings = service.get_all_greetings().await?;
+    //let greetings = service.get_all_greetings().await?;
+    let greetings = handle_panic(service.get_all_greetings()).await?;
 
     Ok(Json(greetings))
 }
@@ -39,7 +41,8 @@ async fn create_greeting(
     Json(request): Json<CreateGreetingRequest>,
 ) -> Result<(StatusCode, Json<Greeting>), GreetingError> {
     println!("create_greeting");
-    let greeting = service.create_greeting(request.text).await?;
+    //let greeting = service.create_greeting(request.text).await?;
+    let greeting = handle_panic(service.create_greeting(request.text)).await?;
 
     Ok((StatusCode::CREATED, Json(greeting)))
 }

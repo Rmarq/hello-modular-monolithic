@@ -12,14 +12,19 @@ const WORLDS_API_URL = "/api/worlds";
 const GREETINGS_API_URL = "/api/greetings";
 
 // Update the displayed greeting.
-function updateGreeting() {
+function updateDispayedText() {
     const selectedWorld = worldSelect.selectedOptions[0];
     const selectedGreeting = greetingSelect.selectedOptions[0];
 
-    if (selectedWorld && selectedWorld.value !== "" && selectedGreeting && selectedGreeting.value !== "") {
-        greetingWorld.textContent = `${selectedGreeting.textContent}, ${selectedWorld.textContent}!`;
+    if (selectedGreeting && selectedGreeting.value !== "") {
+        greetingWorld.textContent = `${selectedGreeting.textContent}, `;
     } else {
-        greetingWorld.textContent = "Hello,,, World!";
+        greetingWorld.textContent = "Hello, ";
+    }
+    if (selectedWorld && selectedWorld.value !== "") {
+        greetingWorld.textContent = greetingWorld.textContent + `${selectedWorld.textContent}!`;
+    } else {
+        greetingWorld.textContent = greetingWorld.textContent + "World!";
     }
 }
 
@@ -31,7 +36,8 @@ async function loadGreetings() {
         const response = await fetch(GREETINGS_API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to retrieve greetings.");
+            const error = await response.json();
+            throw new Error(error.message || "Unable to retrieve greetings.");
         }
 
         const greetings = await response.json();
@@ -47,7 +53,7 @@ async function loadGreetings() {
             greetingSelect.appendChild(option);
         });
 
-        updateGreeting();
+        updateDispayedText();
 
     } catch (error) {
         message.textContent = error.message;
@@ -56,7 +62,7 @@ async function loadGreetings() {
 
 // Handle greeting selection.
 greetingSelect.addEventListener("change", () => {
-    updateGreeting();
+    updateDispayedText();
 });
 
 // Create a new greeting.
@@ -79,7 +85,8 @@ createGreetingForm.addEventListener("submit", async (event) => {
         });
 
         if (!response.ok) {
-            throw new Error("Unable to create greeting.");
+            const error = await response.json();
+            throw new Error(error.message || "Unable to create greetings.");
         }
 
         const greeting = await response.json();
@@ -95,7 +102,7 @@ createGreetingForm.addEventListener("submit", async (event) => {
         // Automatically select the new greeting.
         greetingSelect.value = greeting.id;
 
-        updateGreeting();
+        updateDispayedText();
 
         greetingInput.value = "";
         message.textContent = "";
@@ -113,7 +120,8 @@ async function loadWorlds() {
         const response = await fetch(WORLDS_API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to retrieve worlds.");
+            const error = await response.json();
+            throw new Error(error.message || "Unable to retrieve worlds.");
         }
 
         const worlds = await response.json();
@@ -129,7 +137,7 @@ async function loadWorlds() {
             worldSelect.appendChild(option);
         });
 
-        updateGreeting();
+        updateDispayedText();
 
     } catch (error) {
         message.textContent = error.message;
@@ -138,7 +146,7 @@ async function loadWorlds() {
 
 // Handle world selection.
 worldSelect.addEventListener("change", () => {
-    updateGreeting();
+    updateDispayedText();
 });
 
 // Create a new world.
@@ -161,7 +169,8 @@ createWorldForm.addEventListener("submit", async (event) => {
         });
 
         if (!response.ok) {
-            throw new Error("Unable to create world.");
+            const error = await response.json();
+            throw new Error(error.message || "Unable to create world.");
         }
 
         const world = await response.json();
@@ -177,7 +186,7 @@ createWorldForm.addEventListener("submit", async (event) => {
         // Automatically select the new world.
         worldSelect.value = world.id;
 
-        updateGreeting();
+        updateDispayedText();
 
         worldInput.value = "";
         message.textContent = "";
