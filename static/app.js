@@ -8,8 +8,8 @@ const createGreetingForm = document.getElementById("create-greeting-form");
 const greetingWorld = document.getElementById("greeting-world");
 const message = document.getElementById("message");
 
-const WORLDS_API_URL = "/api/worlds";
-const GREETINGS_API_URL = "/api/greetings";
+const WORLDS_API_URL = "api/worlds";
+const GREETINGS_API_URL = "api/greetings";
 
 // Update the displayed greeting.
 function updateDispayedText() {
