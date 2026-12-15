@@ -3,7 +3,7 @@ use async_trait::async_trait;
 use std::sync::RwLock;
 
 use crate::modules::greeting::{
-    application::GreetingService,
+    interface::GreetingServiceInterface,
     domain::{Greeting, GreetingError},
 };
 
@@ -39,7 +39,7 @@ impl Default for MockGreetingService {
 }
 
 #[async_trait]
-impl GreetingService for MockGreetingService {
+impl GreetingServiceInterface for MockGreetingService {
     async fn get_all_greetings(&self) -> Result<Vec<Greeting>, GreetingError> {
         let greetings = self
             .greetings

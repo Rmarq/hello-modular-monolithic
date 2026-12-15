@@ -3,7 +3,7 @@ use async_trait::async_trait;
 use std::sync::RwLock;
 
 use crate::modules::world::{
-    application::WorldService,
+    interface::WorldService,
     domain::{World, WorldError},
 };
 

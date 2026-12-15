@@ -6,16 +6,16 @@ use tower_http::services::{ServeDir, ServeFile};
 
 use crate::config::{Config, Implementation};
 use crate::modules::greeting::{
-    api as greeting_api,
-    application::GreetingService,
-    mock::MockGreetingService,
-    application::GreetingServiceImpl,
+    greeting_router,
+    GreetingServiceInterface,
+    MockGreetingService,
+    GreetingServiceImpl,
 };
 use crate::modules::world::{
-    api as world_api,
-    application::WorldService,
-    mock::MockWorldService,
-    application::WorldServiceImpl,
+    world_router,
+    WorldService,
+    MockWorldService,
+    WorldServiceImpl,
 };
 
 // Assemble the application.
@@ -34,7 +34,7 @@ pub fn create_app(config: Config) -> Router {
         };
 
     // Select Greeting implementation.
-    let greeting_service: Arc<dyn GreetingService> =
+    let greeting_service: Arc<dyn GreetingServiceInterface> =
         match config.modules.greeting.implementation {
             Implementation::Mock => Arc::new(MockGreetingService::new()),
             Implementation::Real => Arc::new(GreetingServiceImpl),
@@ -47,6 +47,6 @@ pub fn create_app(config: Config) -> Router {
         // Serve static files under /public/
         .nest_service("/public", ServeDir::new("static"))
         // Register module APIs
-        .nest("/api/worlds", world_api::router(world_service))
-        .nest("/api/greetings", greeting_api::router(greeting_service))
+        .nest("/api/worlds", world_router(world_service))
+        .nest("/api/greetings", greeting_router(greeting_service))
 }

@@ -13,7 +13,7 @@ use axum::{
 use serde::Deserialize;
 
 use crate::modules::world::{
-    application::WorldService,
+    interface::WorldService,
     domain::{World, WorldError},
 };
 

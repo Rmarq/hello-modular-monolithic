@@ -13,12 +13,12 @@ use axum::{
 use serde::Deserialize;
 
 use crate::modules::greeting::{
-    application::GreetingService,
+    interface::GreetingServiceInterface,
     domain::{Greeting, GreetingError},
 };
 
 /// Creates the Greeting module's REST router.
-pub fn router(greeting_service: Arc<dyn GreetingService>) -> Router {
+pub fn router(greeting_service: Arc<dyn GreetingServiceInterface>) -> Router {
     Router::new()
         .route("/", get(get_all_greetings).post(create_greeting))
         .with_state(greeting_service)
@@ -26,7 +26,7 @@ pub fn router(greeting_service: Arc<dyn GreetingService>) -> Router {
 
 /// GET /api/greetings
 async fn get_all_greetings(
-    State(service): State<Arc<dyn GreetingService>>,
+    State(service): State<Arc<dyn GreetingServiceInterface>>,
 ) -> Result<Json<Vec<Greeting>>, GreetingError> {
     println!("get_all_greetings");
     //let greetings = service.get_all_greetings().await?;
@@ -37,7 +37,7 @@ async fn get_all_greetings(
 
 /// POST /api/greetings
 async fn create_greeting(
-    State(service): State<Arc<dyn GreetingService>>,
+    State(service): State<Arc<dyn GreetingServiceInterface>>,
     Json(request): Json<CreateGreetingRequest>,
 ) -> Result<(StatusCode, Json<Greeting>), GreetingError> {
     println!("create_greeting");

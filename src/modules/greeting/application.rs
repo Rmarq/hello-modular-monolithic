@@ -1,15 +1,8 @@
 
 use async_trait::async_trait;
 
-use crate::modules::greeting::domain::{Greeting, GreetingError};
-
-/// Public interface exposed by the Greeting module.
-#[async_trait]
-pub trait GreetingService: Send + Sync {
-    async fn get_all_greetings(&self) -> Result<Vec<Greeting>, GreetingError>;
-
-    async fn create_greeting(&self, text: String) -> Result<Greeting, GreetingError>;
-}
+use super::domain::{Greeting, GreetingError};
+use super::interface::GreetingServiceInterface;
 
 /// Real Greeting service implementation.
 ///
@@ -18,7 +11,7 @@ pub trait GreetingService: Send + Sync {
 pub struct GreetingServiceImpl;
 
 #[async_trait]
-impl GreetingService for GreetingServiceImpl {
+impl GreetingServiceInterface for GreetingServiceImpl {
     async fn get_all_greetings(&self) -> Result<Vec<Greeting>, GreetingError> {
         panic!(
             "get_all_greetings() is not developed yet. \
