@@ -1,7 +1,11 @@
 
-use std::sync::Arc;
 use crate::infrastructure::panic_helper::handle_panic;
+use crate::modules::greeting::{
+    interface::GreetingServiceInterface,
+    domain::{Greeting, GreetingError},
+};
 
+use std::sync::Arc;
 use axum::{
     extract::State,
     http::StatusCode,
@@ -9,13 +13,7 @@ use axum::{
     routing::{get},
     Json, Router,
 };
-
 use serde::Deserialize;
-
-use crate::modules::greeting::{
-    interface::GreetingServiceInterface,
-    domain::{Greeting, GreetingError},
-};
 
 /// Creates the Greeting module's REST router.
 pub fn router(greeting_service: Arc<dyn GreetingServiceInterface>) -> Router {
@@ -57,15 +55,8 @@ impl IntoResponse for GreetingError {
     fn into_response(self) -> Response {
         (
             StatusCode::INTERNAL_SERVER_ERROR,
-            Json(ErrorResponse {
-                message: self.message,
-            }),
+            Json(self),
         )
             .into_response()
     }
-}
-
-#[derive(serde::Serialize)]
-struct ErrorResponse {
-    message: String,
 }

@@ -1,13 +1,20 @@
 
-mod api;
+// Interface layer
 mod interface;
+
+// Application layer
 mod application;
-mod application_mock;
-mod domain;
+
+// Domain layer
+pub mod domain;
+
+// Data layer
 mod repository;
 
 // Public exports
+// Interface layer
+pub use interface::greeting_router;
 pub use interface::GreetingServiceInterface;
+// Application layer
 pub use application::GreetingServiceImpl;
-pub use application_mock::MockGreetingService;
-pub use api::router as greeting_router;
+pub use application::MockGreetingService;

@@ -1,8 +1,8 @@
 
 use async_trait::async_trait;
 
-use super::domain::{Greeting, GreetingError};
-use super::interface::GreetingServiceInterface;
+use super::super::domain::{Greeting, GreetingError};
+use super::super::GreetingServiceInterface;
 
 /// Real Greeting service implementation.
 ///
